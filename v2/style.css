@@ -1,0 +1,535 @@
+
+/* ==================================================
+   RETEX EIZ NRBC - VERSION 2.0
+   CHARTE GRAPHIQUE INSTITUTIONNELLE
+   ================================================== */
+
+:root {
+  --bleu-nuit: #17304d;
+  --bleu-secondaire: #24496e;
+  --gris-ardoise: #475569;
+  --gris-clair: #f1f5f9;
+  --gris-bordure: #dce3eb;
+  --blanc: #ffffff;
+
+  --vert: #2e9d50;
+  --rouge: #d92b2b;
+  --orange: #f59e0b;
+  --gris-neutre: #b0bec5;
+
+  --texte: #263238;
+  --rayon: 12px;
+}
+
+/* PARAMETRES GENERAUX */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 12px;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--gris-clair);
+  color: var(--texte);
+}
+
+#application {
+  width: 100%;
+  min-height: calc(100vh - 24px);
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* BANDEAU INSTITUTIONNEL */
+
+.bandeau {
+  background: var(--bleu-nuit);
+  color: var(--blanc);
+  text-align: center;
+  padding: 24px 15px;
+  border-radius: var(--rayon);
+}
+
+.bandeau-sous-titre {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #dce7f5;
+}
+
+.bandeau h1 {
+  margin: 12px 0;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.bandeau-edition {
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+/* BARRE DE COMMANDES */
+
+.commandes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 0;
+}
+
+.commandes button {
+  background: var(--blanc);
+  color: var(--bleu-nuit);
+  border: 1px solid var(--gris-bordure);
+  border-radius: 8px;
+  padding: 11px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.commandes button:hover {
+  background: var(--bleu-nuit);
+  color: var(--blanc);
+}
+
+.commandes button:focus-visible {
+  outline: 3px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.commandes button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.separateur {
+  flex: 1;
+}
+
+#btn-imprimer,
+#btn-pdf {
+  background: var(--bleu-nuit);
+  color: var(--blanc);
+}
+
+#btn-imprimer:hover,
+#btn-pdf:hover {
+  background: var(--bleu-secondaire);
+}
+
+/* ENTETE DES PAGES */
+
+.entete-page {
+  display: grid;
+  grid-template-columns: 90px 1fr 90px;
+  align-items: center;
+  background: var(--blanc);
+  border: 1px solid var(--gris-bordure);
+  border-radius: var(--rayon);
+  padding: 12px 15px;
+  margin-bottom: 12px;
+}
+
+#numero-page {
+  color: var(--gris-ardoise);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#titre-page {
+  margin: 0;
+  text-align: center;
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--bleu-nuit);
+}
+
+/* CONTENU PRINCIPAL */
+
+#contenu {
+  flex: 1;
+}
+
+.page {
+  background: var(--blanc);
+  border: 1px solid var(--gris-bordure);
+  border-radius: var(--rayon);
+  padding: 20px;
+  min-height: 420px;
+}
+
+.page[hidden] {
+  display: none !important;
+}
+
+.page h2 {
+  color: var(--bleu-nuit);
+  text-align: center;
+}
+
+/* GRILLES DE PRESENTATION */
+
+.grille-2,
+.grille-3,
+.grille-4,
+.grille-5 {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.grille-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grille-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grille-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.grille-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+/* TUILES INDICATEURS */
+
+.kpi {
+  background: #e8eef8;
+  border-radius: var(--rayon);
+  padding: 18px 12px;
+  text-align: center;
+}
+
+.kpi-titre {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gris-ardoise);
+}
+
+.kpi-valeur {
+  font-size: 38px;
+  font-weight: 800;
+  color: var(--bleu-nuit);
+  margin: 8px 0;
+}
+
+.kpi-detail {
+  font-size: 12px;
+  color: var(--gris-ardoise);
+}
+
+.kpi-bleu {
+  background: #e8f1ff;
+}
+
+.kpi-vert {
+  background: #e8f5e9;
+}
+
+.kpi-orange {
+  background: #fff3d6;
+}
+
+.kpi-rouge {
+  background: #fce8e8;
+}
+
+/* CARTES ET GRAPHIQUES */
+
+.carte {
+  min-width: 0;
+  background: var(--blanc);
+  border: 1px solid var(--gris-bordure);
+  border-radius: var(--rayon);
+  padding: 16px;
+}
+
+.carte-titre {
+  text-align: center;
+  color: var(--bleu-nuit);
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.graphique {
+  width: 100%;
+  min-height: 180px;
+}
+
+.graphique svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: auto;
+}
+
+/* BARRES D'EVALUATION */
+
+.barre-evaluation {
+  display: flex;
+  height: 22px;
+  width: 100%;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--gris-clair);
+}
+
+.barre-oui {
+  background: var(--vert);
+}
+
+.barre-non {
+  background: var(--rouge);
+}
+
+.barre-non-participation {
+  background: var(--gris-neutre);
+}
+
+/* LEGENDES */
+
+.legende {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.legende-point {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  margin-right: 5px;
+}
+
+/* ANALYSE QUALITATIVE */
+
+.points-forts {
+  background: #e8f5e9;
+}
+
+.points-faibles {
+  background: #fce8e8;
+}
+
+.ameliorations {
+  background: #fff4d9;
+}
+
+.observation {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* TABLEAUX */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+thead {
+  background: var(--bleu-nuit);
+  color: var(--blanc);
+}
+
+th,
+td {
+  padding: 10px;
+  border-bottom: 1px solid var(--gris-bordure);
+  text-align: left;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--gris-clair);
+}
+
+/* PIED DE PAGE */
+
+.pied-page {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 4px 4px;
+  color: var(--gris-ardoise);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+#statut-donnees {
+  color: var(--gris-ardoise);
+}
+
+/* MODE PLEIN ECRAN */
+
+#application:fullscreen {
+  background: var(--gris-clair);
+  padding: 18px;
+  overflow-y: auto;
+}
+
+#application:fullscreen .bandeau h1 {
+  font-size: 42px;
+}
+
+#application:fullscreen #titre-page {
+  font-size: 28px;
+}
+
+#application:fullscreen .kpi-valeur {
+  font-size: 48px;
+}
+
+/* ADAPTATION AUX PETITS ECRANS */
+
+@media screen and (max-width: 1000px) {
+
+  .grille-4,
+  .grille-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bandeau h1 {
+    font-size: 28px;
+  }
+
+  .separateur {
+    display: none;
+  }
+
+}
+
+@media screen and (max-width: 650px) {
+
+  .grille-2,
+  .grille-3,
+  .grille-4,
+  .grille-5 {
+    grid-template-columns: 1fr;
+  }
+
+  .entete-page {
+    grid-template-columns: 55px 1fr;
+  }
+
+  #titre-page {
+    font-size: 17px;
+  }
+
+  .bandeau h1 {
+    font-size: 24px;
+  }
+
+  .page {
+    padding: 10px;
+  }
+
+}
+
+/* ==================================================
+   IMPRESSION - FORMAT A4 PAYSAGE
+   ================================================== */
+
+@page {
+  size: A4 landscape;
+  margin: 8mm;
+}
+
+@media print {
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background: white;
+    padding: 0;
+    margin: 0;
+  }
+
+  #application {
+    width: 100%;
+    min-height: 0;
+  }
+
+  .commandes,
+  button,
+  .no-print {
+    display: none !important;
+  }
+
+  .bandeau {
+    padding: 12px;
+  }
+
+  .bandeau h1 {
+    font-size: 26px;
+    margin: 6px 0;
+  }
+
+  .bandeau-sous-titre,
+  .bandeau-edition {
+    font-size: 11px;
+  }
+
+  .entete-page {
+    margin: 8px 0;
+    padding: 8px;
+  }
+
+  #titre-page {
+    font-size: 18px;
+  }
+
+  .page {
+    padding: 10px;
+    min-height: 0;
+    border: none;
+  }
+
+  .carte,
+  .kpi,
+  .observation,
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .kpi-valeur {
+    font-size: 30px;
+  }
+
+  .pied-page {
+    font-size: 9px;
+  }
+
+  #statut-donnees {
+    display: none;
+  }
+
+}
