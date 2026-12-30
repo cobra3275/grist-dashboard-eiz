@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>RETEX EIZ NRBC</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://docs.getgrist.com/grist-plugin-api.js"></script>
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+
+  <div id="application">
+
+    <!-- BANDEAU INSTITUTIONNEL -->
+
+    <header class="bandeau">
+
+      <div class="bandeau-sous-titre">
+        EXERCICE INTERSERVICES ZONAL NRBC
+      </div>
+
+      <h1>RETOUR D'EXPÉRIENCE</h1>
+
+      <div id="edition" class="bandeau-edition">
+        BA 120 CAZAUX — 07 ET 08 OCTOBRE 2026
+      </div>
+
+    </header>
+
+    <!-- BARRE DE COMMANDES -->
+
+    <nav class="commandes">
+
+      <button id="btn-accueil">
+        ⌂ ACCUEIL
+      </button>
+
+      <button id="btn-precedent">
+        ◀ PRÉCÉDENT
+      </button>
+
+      <button id="btn-suivant">
+        SUIVANT ▶
+      </button>
+
+      <div class="separateur"></div>
+
+      <button id="btn-filtres">
+        FILTRES
+      </button>
+
+      <button id="btn-plein-ecran">
+        PLEIN ÉCRAN
+      </button>
+
+      <button id="btn-imprimer">
+        IMPRIMER
+      </button>
+
+      <button id="btn-pdf">
+        PDF
+      </button>
+
+    </nav>
+
+    <!-- TITRE ET NUMÉROTATION -->
+
+    <div class="entete-page">
+
+      <span id="numero-page">01 / 09</span>
+
+      <h2 id="titre-page">
+        PRÉSENTATION DE L'EIZ
+      </h2>
+
+    </div>
+
+    <!-- CONTENU DES ÉCRANS -->
+
+    <main id="contenu">
+
+      <!-- ÉCRAN 01 -->
+
+      <section id="page-01" class="page active">
+
+        <h2>PRÉSENTATION DE L'EIZ</h2>
+
+        <div id="presentation-eiz"></div>
+
+      </section>
+
+      <!-- ÉCRAN 02 -->
+
+      <section id="page-02" class="page" hidden>
+
+        <div id="synthese-generale"></div>
+
+      </section>
+
+      <!-- ÉCRAN 03 -->
+
+      <section id="page-03" class="page" hidden>
+
+        <div id="comparatif-ateliers"></div>
+
+      </section>
+
+      <!-- ÉCRAN 04 -->
+
+      <section id="page-04" class="page" hidden>
+
+        <div id="evaluation-ateliers-1"></div>
+
+      </section>
+
+      <!-- ÉCRAN 05 -->
+
+      <section id="page-05" class="page" hidden>
+
+        <div id="evaluation-ateliers-2"></div>
+
+      </section>
+
+      <!-- ÉCRAN 06 -->
+
+      <section id="page-06" class="page" hidden>
+
+        <div id="evaluation-ateliers-3"></div>
+
+      </section>
+
+      <!-- ÉCRAN 07 -->
+
+      <section id="page-07" class="page" hidden>
+
+        <div id="evaluation-ateliers-4"></div>
+
+      </section>
+
+      <!-- ÉCRAN 08 -->
+
+      <section id="page-08" class="page" hidden>
+
+        <div id="analyse-qualitative"></div>
+
+      </section>
+
+      <!-- ÉCRAN 09 -->
+
+      <section id="page-09" class="page" hidden>
+
+        <div id="bilan-general"></div>
+
+      </section>
+
+    </main>
+
+    <!-- PIED DE PAGE -->
+
+    <footer class="pied-page">
+
+      <span>RETEX EIZ NRBC</span>
+
+      <span id="statut-donnees">
+        CONNEXION GRIST EN ATTENTE
+      </span>
+
+      <span id="annee-edition">
+        ÉDITION 2026
+      </span>
+
+    </footer>
+
+  </div>
+
+</body>
+
+</html>
