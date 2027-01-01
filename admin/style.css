@@ -1,0 +1,545 @@
+
+/* ==================================================
+   RETEX EIZ NRBC
+   GESTION DES ÉVALUATIONS
+   CHARTE GRAPHIQUE ADMINISTRATIVE
+   ================================================== */
+
+:root {
+    --bleu-institutionnel: #17304d;
+    --bleu-secondaire: #24496e;
+    --bleu: #2563eb;
+
+    --vert: #2e9d50;
+    --orange: #f59e0b;
+    --rouge: #d92b2b;
+    --gris: #475569;
+
+    --fond: #f1f5f9;
+    --blanc: #ffffff;
+    --texte: #1e293b;
+    --texte-secondaire: #64748b;
+    --bordure: #dbe3ec;
+
+    --rayon: 8px;
+    --ombre: 0 2px 6px rgba(23, 48, 77, 0.06);
+}
+
+/* BASE */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--fond);
+    color: var(--texte);
+    font-family: "Marianne", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+button,
+select,
+input {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+#application {
+    width: 100%;
+    max-width: 1800px;
+    margin: 0 auto;
+    min-height: 100vh;
+}
+
+/* BANDEAU PRINCIPAL */
+
+.bandeau {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 26px;
+    background: var(--bleu-institutionnel);
+    color: var(--blanc);
+    border-bottom: 4px solid var(--bleu-secondaire);
+}
+
+.bandeau-titre h1 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.bandeau-titre p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: #dbe7f3;
+}
+
+.mention-admin {
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    white-space: nowrap;
+}
+
+/* CONTENU PRINCIPAL */
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 22px;
+}
+
+/* CARTES */
+
+.carte {
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    padding: 20px;
+    box-shadow: var(--ombre);
+}
+
+.carte h2 {
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--bordure);
+    color: var(--bleu-institutionnel);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.description {
+    margin: 0 0 16px;
+    color: var(--texte-secondaire);
+    font-size: 12px;
+}
+
+/* SÉLECTION DE L'ÉDITION */
+
+.selection-edition {
+    border-left: 4px solid var(--bleu-institutionnel);
+}
+
+.selection-edition label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--bleu-institutionnel);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#selection-exercice {
+    width: 100%;
+    max-width: 700px;
+    min-height: 44px;
+    padding: 10px 14px;
+    background: var(--blanc);
+    border: 1px solid #b8c5d3;
+    border-radius: 5px;
+    color: var(--bleu-institutionnel);
+    font-weight: 700;
+}
+
+#selection-exercice:focus {
+    outline: 2px solid var(--bleu);
+    outline-offset: 2px;
+}
+
+#selection-exercice:disabled {
+    background: var(--fond);
+    color: var(--texte-secondaire);
+    cursor: not-allowed;
+}
+
+.informations-exercice {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--texte-secondaire);
+}
+
+/* INDICATEURS */
+
+.grille-indicateurs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.kpi {
+    position: relative;
+    min-height: 115px;
+    padding: 17px;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-top: 4px solid var(--gris);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+}
+
+.kpi-titre {
+    min-height: 32px;
+    color: var(--texte-secondaire);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.kpi-valeur {
+    margin-top: 5px;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.kpi-bleu {
+    border-top-color: var(--bleu);
+}
+
+.kpi-bleu .kpi-valeur {
+    color: var(--bleu);
+}
+
+.kpi-vert {
+    border-top-color: var(--vert);
+}
+
+.kpi-vert .kpi-valeur {
+    color: var(--vert);
+}
+
+.kpi-orange {
+    border-top-color: var(--orange);
+}
+
+.kpi-orange .kpi-valeur {
+    color: #b45309;
+}
+
+.kpi-gris {
+    border-top-color: var(--gris);
+}
+
+.kpi-gris .kpi-valeur {
+    color: var(--gris);
+}
+
+.kpi-rouge {
+    border-top-color: var(--rouge);
+}
+
+.kpi-rouge .kpi-valeur {
+    color: var(--rouge);
+}
+
+/* TABLEAU DES CORRESPONDANCES */
+
+.tableau-conteneur {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--bordure);
+    border-radius: 5px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+thead {
+    background: var(--bleu-institutionnel);
+    color: var(--blanc);
+}
+
+th {
+    padding: 12px 10px;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+td {
+    padding: 11px 10px;
+    border-bottom: 1px solid var(--bordure);
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+tbody tr:hover {
+    background: #edf3f9;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* STATUTS ET CONTRÔLES */
+
+.statut-ok {
+    color: var(--vert);
+    font-weight: 700;
+}
+
+.statut-erreur {
+    color: var(--rouge);
+    font-weight: 700;
+}
+
+.statut-vigilance {
+    color: #b45309;
+    font-weight: 700;
+}
+
+.statut-neutre {
+    color: var(--gris);
+    font-weight: 600;
+}
+
+.message-vide {
+    padding: 20px;
+    color: var(--texte-secondaire);
+    text-align: center;
+    font-size: 12px;
+}
+
+/* ANOMALIES */
+
+.anomalie {
+    margin-bottom: 8px;
+    padding: 12px;
+    border-left: 4px solid var(--rouge);
+    border-radius: 4px;
+    background: #fef2f2;
+    color: #991b1b;
+    font-size: 12px;
+}
+
+.vigilance {
+    margin-bottom: 8px;
+    padding: 12px;
+    border-left: 4px solid var(--orange);
+    border-radius: 4px;
+    background: #fffbeb;
+    color: #92400e;
+    font-size: 12px;
+}
+
+.succes {
+    padding: 12px;
+    border-left: 4px solid var(--vert);
+    border-radius: 4px;
+    background: #f0fdf4;
+    color: #166534;
+    font-size: 12px;
+}
+
+/* COMMANDES */
+
+.commandes {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.bouton {
+    min-height: 44px;
+    min-width: 170px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 5px;
+    color: var(--blanc);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.bouton-principal {
+    background: var(--bleu-institutionnel);
+}
+
+.bouton-principal:hover:not(:disabled) {
+    background: var(--bleu-secondaire);
+}
+
+.bouton-secondaire {
+    background: var(--gris);
+}
+
+.bouton-secondaire:hover:not(:disabled) {
+    background: #334155;
+}
+
+.bouton:focus-visible {
+    outline: 2px solid var(--bleu);
+    outline-offset: 3px;
+}
+
+.bouton:disabled {
+    background: #cbd5e1;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+/* COMPTE RENDU */
+
+#rapport-synchronisation {
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* PIED DE PAGE */
+
+.pied-page {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 22px;
+    border-top: 1px solid var(--bordure);
+    color: var(--texte-secondaire);
+    font-size: 10px;
+    letter-spacing: 0.3px;
+}
+
+/* ADAPTATION AUX ÉCRANS */
+
+@media screen and (max-width: 1000px) {
+
+    .grille-indicateurs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bandeau-titre h1 {
+        font-size: 20px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+
+    .bandeau {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px;
+    }
+
+    .bandeau-titre h1 {
+        font-size: 18px;
+    }
+
+    main {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .carte {
+        padding: 14px;
+    }
+
+    .grille-indicateurs {
+        gap: 10px;
+    }
+
+    .kpi {
+        min-height: 100px;
+        padding: 12px;
+    }
+
+    .kpi-titre {
+        font-size: 10px;
+    }
+
+    .kpi-valeur {
+        font-size: 28px;
+    }
+
+    .commandes {
+        flex-direction: column;
+    }
+
+    .bouton {
+        width: 100%;
+    }
+
+    .pied-page {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* IMPRESSION ADMINISTRATIVE */
+
+@page {
+    size: A4 landscape;
+    margin: 10mm;
+}
+
+@media print {
+
+    body {
+        background: white;
+        font-size: 11px;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .commandes {
+        display: none;
+    }
+
+    main {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .carte,
+    .kpi {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .tableau-conteneur {
+        overflow: visible;
+    }
+
+    .grille-indicateurs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    tr {
+        break-inside: avoid;
+    }
+}
