@@ -228,9 +228,12 @@ async function chargerDonnees() {
     ETAT.connecte = true;
 
     alimenterSelecteurExercices();
-
+   
+   actualiserIndicateurs();
+   
     afficherDiagnosticConnexion();
 
+   
 }
 
 
@@ -462,9 +465,38 @@ function changerExercice() {
     element("btn-synchroniser").disabled = true;
 
     afficherInformationsExercice();
+   
+    actualiserIndicateurs();
 
 }
+/* ==================================================
+   5.2. ACTUALISATION DES INDICATEURS
+   ================================================== */
 
+function actualiserIndicateurs() {
+
+    const idExercice = ETAT.exerciceSelectionne;
+
+    const reponses = ETAT.donnees.reponses.filter(
+        reponse => reponse.EXERCICE === idExercice
+    );
+
+    const exploitables = reponses.filter(
+        reponse => reponse.EXPLOITABLE_RETEX === true
+    );
+
+    const evaluations = ETAT.donnees.evaluations.filter(
+        evaluation => evaluation.EXERCICE === idExercice
+    );
+
+    afficherTexte("nb-questionnaires", reponses.length);
+    afficherTexte("nb-exploitables", exploitables.length);
+    afficherTexte("nb-enregistrees", evaluations.length);
+
+    afficherTexte("nb-a-creer", 0);
+    afficherTexte("nb-a-actualiser", 0);
+    afficherTexte("nb-anomalies", 0);
+}
 /* ==================================================
    6. DIAGNOSTIC DE CONNEXION
    ================================================== */
