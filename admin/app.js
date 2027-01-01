@@ -1,0 +1,426 @@
+
+"use strict";
+
+/* ==================================================
+   RETEX EIZ NRBC
+   GESTION DES ÉVALUATIONS
+   INTERFACE ADMINISTRATIVE
+   ================================================== */
+
+
+/* ==================================================
+   1. CONFIGURATION
+   ================================================== */
+
+const CONFIG = {
+
+    tables: {
+        exercices: "EXERCICES_EIZ",
+        ateliers: "ATELIERS_EIZ",
+        reponses: "REPONSES_RETEX",
+        evaluations: "EVALUATIONS_ATELIERS"
+    },
+
+    couleurs: {
+        bleu: "#2563eb",
+        vert: "#2e9d50",
+        orange: "#f59e0b",
+        rouge: "#d92b2b",
+        gris: "#475569"
+    }
+
+};
+
+
+/* ==================================================
+   2. VARIABLES GLOBALES
+   ================================================== */
+
+const ETAT = {
+
+    connecte: false,
+
+    exerciceSelectionne: null,
+
+    donnees: {
+        exercices: [],
+        ateliers: [],
+        reponses: [],
+        evaluations: []
+    },
+
+    colonnes: {
+        exercices: [],
+        ateliers: [],
+        reponses: [],
+        evaluations: []
+    },
+
+    analyse: null,
+
+    synchronisationEnCours: false
+
+};
+
+
+/* ==================================================
+   3. FONCTIONS UTILITAIRES
+   ================================================== */
+
+function element(id) {
+    return document.getElementById(id);
+}
+
+
+function texte(valeur) {
+
+    if (valeur === null || valeur === undefined) {
+        return "";
+    }
+
+    return String(valeur).trim();
+
+}
+
+
+function afficherTexte(id, valeur) {
+
+    const cible = element(id);
+
+    if (cible) {
+        cible.textContent = valeur;
+    }
+
+}
+
+
+function afficherStatut(message, type = "neutre") {
+
+    const cible = element("statut-connexion");
+
+    if (!cible) {
+        return;
+    }
+
+    cible.textContent = message;
+
+    cible.className = "";
+
+    const classes = {
+        ok: "statut-ok",
+        erreur: "statut-erreur",
+        vigilance: "statut-vigilance",
+        neutre: "statut-neutre"
+    };
+
+    cible.classList.add(
+        classes[type] || classes.neutre
+    );
+
+}
+
+
+function desactiverCommandes() {
+
+    const identifiants = [
+        "selection-exercice",
+        "btn-analyser",
+        "btn-synchroniser"
+    ];
+
+    identifiants.forEach(id => {
+
+        const cible = element(id);
+
+        if (cible) {
+            cible.disabled = true;
+        }
+
+    });
+
+}
+
+
+/* ==================================================
+   4. CONVERSION DES DONNÉES GRIST
+   ================================================== */
+
+function convertirTable(table) {
+
+    if (!table || !Array.isArray(table.id)) {
+        throw new Error(
+            "Format de données Grist inattendu."
+        );
+    }
+
+    const colonnes = Object.keys(table).filter(
+        colonne => Array.isArray(table[colonne])
+    );
+
+    return table.id.map((id, index) => {
+
+        const ligne = {};
+
+        colonnes.forEach(colonne => {
+            ligne[colonne] = table[colonne][index];
+        });
+
+        return ligne;
+
+    });
+
+}
+
+
+/* ==================================================
+   5. LECTURE DES TABLES
+   ================================================== */
+
+async function lireTable(nomTable) {
+
+    const resultat = await grist.docApi.fetchTable(
+        nomTable
+    );
+
+    return {
+
+        lignes: convertirTable(resultat),
+
+        colonnes: Object.keys(resultat).filter(
+            colonne => Array.isArray(resultat[colonne])
+        )
+
+    };
+
+}
+
+
+async function chargerDonnees() {
+
+    afficherStatut(
+        "Chargement des tables Grist...",
+        "vigilance"
+    );
+
+    const resultats = await Promise.all([
+
+        lireTable(CONFIG.tables.exercices),
+
+        lireTable(CONFIG.tables.ateliers),
+
+        lireTable(CONFIG.tables.reponses),
+
+        lireTable(CONFIG.tables.evaluations)
+
+    ]);
+
+    ETAT.donnees.exercices = resultats[0].lignes;
+    ETAT.donnees.ateliers = resultats[1].lignes;
+    ETAT.donnees.reponses = resultats[2].lignes;
+    ETAT.donnees.evaluations = resultats[3].lignes;
+
+    ETAT.colonnes.exercices = resultats[0].colonnes;
+    ETAT.colonnes.ateliers = resultats[1].colonnes;
+    ETAT.colonnes.reponses = resultats[2].colonnes;
+    ETAT.colonnes.evaluations = resultats[3].colonnes;
+
+    ETAT.connecte = true;
+
+    afficherDiagnosticConnexion();
+
+}
+
+
+/* ==================================================
+   6. DIAGNOSTIC DE CONNEXION
+   ================================================== */
+
+function afficherDiagnosticConnexion() {
+
+    const cible = element("rapport-synchronisation");
+
+    if (!cible) {
+        return;
+    }
+
+    cible.replaceChildren();
+
+    const message = document.createElement("div");
+
+    message.className = "succes";
+
+    message.textContent =
+        "Connexion réussie : les quatre tables sont accessibles.";
+
+    cible.appendChild(message);
+
+    const liste = document.createElement("ul");
+
+    const diagnostic = [
+
+        [
+            CONFIG.tables.exercices,
+            ETAT.donnees.exercices.length
+        ],
+
+        [
+            CONFIG.tables.ateliers,
+            ETAT.donnees.ateliers.length
+        ],
+
+        [
+            CONFIG.tables.reponses,
+            ETAT.donnees.reponses.length
+        ],
+
+        [
+            CONFIG.tables.evaluations,
+            ETAT.donnees.evaluations.length
+        ]
+
+    ];
+
+    diagnostic.forEach(([nom, nombre]) => {
+
+        const ligne = document.createElement("li");
+
+        ligne.textContent =
+            `${nom} : ${nombre} ligne(s)`;
+
+        liste.appendChild(ligne);
+
+    });
+
+    cible.appendChild(liste);
+
+    afficherStatut(
+        "Grist connecté — 4 tables accessibles",
+        "ok"
+    );
+
+}
+
+
+/* ==================================================
+   7. GESTION DES ERREURS
+   ================================================== */
+
+function afficherErreurConnexion(erreur) {
+
+    ETAT.connecte = false;
+
+    desactiverCommandes();
+
+    afficherStatut(
+        "Connexion à Grist impossible",
+        "erreur"
+    );
+
+    const cible = element("rapport-synchronisation");
+
+    if (cible) {
+
+        cible.replaceChildren();
+
+        const message = document.createElement("div");
+
+        message.className = "anomalie";
+
+        message.textContent =
+            "Erreur de connexion : " +
+            texte(erreur?.message || erreur);
+
+        cible.appendChild(message);
+
+    }
+
+    console.error(
+        "Erreur de connexion Grist :",
+        erreur
+    );
+
+}
+
+
+/* ==================================================
+   8. CONNEXION À GRIST
+   ================================================== */
+
+function connecterGrist() {
+
+    if (typeof grist === "undefined") {
+
+        afficherStatut(
+            "API Grist indisponible",
+            "erreur"
+        );
+
+        return;
+
+    }
+
+    if (window.self === window.top) {
+
+        afficherStatut(
+            "Mode aperçu GitHub — hors Grist",
+            "vigilance"
+        );
+
+        return;
+
+    }
+
+    let chargementEnCours = false;
+
+    grist.ready({
+        requiredAccess: "full"
+    });
+
+    grist.onRecords(async function () {
+
+        if (chargementEnCours) {
+            return;
+        }
+
+        chargementEnCours = true;
+
+        try {
+
+            await chargerDonnees();
+
+        } catch (erreur) {
+
+            afficherErreurConnexion(erreur);
+
+        } finally {
+
+            chargementEnCours = false;
+
+        }
+
+    });
+
+}
+
+
+/* ==================================================
+   9. INITIALISATION
+   ================================================== */
+
+function initialiser() {
+
+    desactiverCommandes();
+
+    afficherStatut(
+        "Initialisation de l'interface..."
+    );
+
+    connecterGrist();
+
+}
+
+
+document.addEventListener(
+    "DOMContentLoaded",
+    initialiser
+);
