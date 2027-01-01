@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gestion des évaluations - RETEX EIZ NRBC</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://docs.getgrist.com/grist-plugin-api.js"></script>
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <div id="application">
+
+        <!-- BANDEAU PRINCIPAL -->
+
+        <header class="bandeau">
+            <div class="bandeau-titre">
+                <h1>GESTION DES ÉVALUATIONS</h1>
+                <p>RETOUR D'EXPÉRIENCE — EIZ NRBC</p>
+            </div>
+
+            <div class="mention-admin">
+                ESPACE ADMINISTRATEUR
+            </div>
+        </header>
+
+        <main>
+
+            <!-- SÉLECTION DE L'ÉDITION -->
+
+            <section class="carte selection-edition">
+
+                <label for="selection-exercice">
+                    ÉDITION SÉLECTIONNÉE
+                </label>
+
+                <select id="selection-exercice" disabled>
+                    <option value="">
+                        En attente de connexion à Grist
+                    </option>
+                </select>
+
+                <div id="informations-exercice"
+                     class="informations-exercice">
+                    Aucun exercice sélectionné.
+                </div>
+
+            </section>
+
+            <!-- INDICATEURS -->
+
+            <section class="grille-indicateurs">
+
+                <article class="kpi kpi-bleu">
+                    <div class="kpi-titre">
+                        QUESTIONNAIRES REÇUS
+                    </div>
+                    <div class="kpi-valeur" id="nb-questionnaires">
+                        0
+                    </div>
+                </article>
+
+                <article class="kpi kpi-vert">
+                    <div class="kpi-titre">
+                        QUESTIONNAIRES EXPLOITABLES
+                    </div>
+                    <div class="kpi-valeur" id="nb-exploitables">
+                        0
+                    </div>
+                </article>
+
+                <article class="kpi kpi-orange">
+                    <div class="kpi-titre">
+                        ÉVALUATIONS À CRÉER
+                    </div>
+                    <div class="kpi-valeur" id="nb-a-creer">
+                        0
+                    </div>
+                </article>
+
+                <article class="kpi kpi-gris">
+                    <div class="kpi-titre">
+                        ÉVALUATIONS ENREGISTRÉES
+                    </div>
+                    <div class="kpi-valeur" id="nb-enregistrees">
+                        0
+                    </div>
+                </article>
+
+                <article class="kpi kpi-bleu">
+                    <div class="kpi-titre">
+                        ÉVALUATIONS À ACTUALISER
+                    </div>
+                    <div class="kpi-valeur" id="nb-a-actualiser">
+                        0
+                    </div>
+                </article>
+
+                <article class="kpi kpi-rouge">
+                    <div class="kpi-titre">
+                        ANOMALIES DÉTECTÉES
+                    </div>
+                    <div class="kpi-valeur" id="nb-anomalies">
+                        0
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- ANALYSE DES CORRESPONDANCES -->
+
+            <section class="carte">
+
+                <h2>ANALYSE DES CORRESPONDANCES</h2>
+
+                <p class="description">
+                    Vérification du programme, des colonnes sources
+                    et des évaluations existantes.
+                </p>
+
+                <div class="tableau-conteneur">
+
+                    <table id="tableau-correspondances">
+
+                        <thead>
+                            <tr>
+                                <th>JOUR</th>
+                                <th>CODE</th>
+                                <th>ATELIER</th>
+                                <th>COLONNE SOURCE</th>
+                                <th>CONTRÔLE</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="liste-correspondances">
+                            <tr>
+                                <td colspan="5" class="message-vide">
+                                    Aucune analyse effectuée.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- ANOMALIES -->
+
+            <section class="carte">
+
+                <h2>ANOMALIES ET POINTS DE VIGILANCE</h2>
+
+                <div id="liste-anomalies" class="message-vide">
+                    En attente d'analyse.
+                </div>
+
+            </section>
+
+            <!-- COMMANDES -->
+
+            <section class="commandes">
+
+                <button id="btn-analyser"
+                        class="bouton bouton-secondaire"
+                        disabled>
+                    ANALYSER
+                </button>
+
+                <button id="btn-synchroniser"
+                        class="bouton bouton-principal"
+                        disabled>
+                    SYNCHRONISER
+                </button>
+
+            </section>
+
+            <!-- COMPTE RENDU DE SYNCHRONISATION -->
+
+            <section class="carte">
+
+                <h2>COMPTE RENDU DE SYNCHRONISATION</h2>
+
+                <div id="rapport-synchronisation"
+                     class="message-vide"
+                     aria-live="polite">
+                    Aucune synchronisation effectuée.
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- PIED DE PAGE -->
+
+        <footer class="pied-page">
+
+            <span>RETEX EIZ NRBC — ADMINISTRATION</span>
+
+            <span id="statut-connexion"
+                  role="status"
+                  aria-live="polite">
+                En attente de connexion à Grist
+            </span>
+
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
