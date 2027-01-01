@@ -230,6 +230,8 @@ async function chargerDonnees() {
     alimenterSelecteurExercices();
    
    actualiserIndicateurs();
+
+   afficherCorrespondances();
    
     afficherDiagnosticConnexion();
 
@@ -468,6 +470,8 @@ function changerExercice() {
    
     actualiserIndicateurs();
 
+   afficherCorrespondances();
+
 }
 /* ==================================================
    5.2. ACTUALISATION DES INDICATEURS
@@ -496,6 +500,140 @@ function actualiserIndicateurs() {
     afficherTexte("nb-a-creer", 0);
     afficherTexte("nb-a-actualiser", 0);
     afficherTexte("nb-anomalies", 0);
+}
+/* ==================================================
+   5.3. CORRESPONDANCES ATELIERS / QUESTIONNAIRE
+   ================================================== */
+
+function obtenirAteliersExercice() {
+
+    const idExercice = ETAT.exerciceSelectionne;
+
+    if (!idExercice) {
+        return [];
+    }
+
+    return ETAT.donnees.ateliers
+        .filter(atelier => atelier.EXERCICE === idExercice)
+        .sort((a, b) => {
+
+            const jourA = Number(a.JOURNEE) || 0;
+            const jourB = Number(b.JOURNEE) || 0;
+
+            const ordreA = Number(a.ORDRE_AFFICHAGE) || 0;
+            const ordreB = Number(b.ORDRE_AFFICHAGE) || 0;
+
+            return jourA - jourB
+                || ordreA - ordreB
+                || Number(a.id) - Number(b.id);
+        });
+}
+function controlerCorrespondance(atelier) {
+
+    if (atelier.CONTROLE_JOURNEE !== "🟢 OK") {
+        return {
+            statut: "erreur",
+            message: texte(atelier.CONTROLE_JOURNEE)
+                || "JOURNÉE À VÉRIFIER"
+        };
+    }
+
+    if (atelier.CONTROLE_DOUBLON !== "🟢 OK") {
+        return {
+            statut: "erreur",
+            message: texte(atelier.CONTROLE_DOUBLON)
+                || "CODE À VÉRIFIER"
+        };
+    }
+
+    if (atelier.A_EVALUER !== true) {
+        return {
+            statut: "neutre",
+            message: "NON CONCERNÉ"
+        };
+    }
+
+    if (atelier.CONTROLE_SOURCE !== "🟢 OK") {
+        return {
+            statut: "erreur",
+            message: texte(atelier.CONTROLE_SOURCE)
+                || "SOURCE À VÉRIFIER"
+        };
+    }
+
+    const source = texte(atelier.COLONNE_SOURCE);
+
+    if (!ETAT.colonnes.reponses.includes(source)) {
+        return {
+            statut: "erreur",
+            message: "COLONNE SOURCE INEXISTANTE"
+        };
+    }
+
+    return {
+        statut: "ok",
+        message: "OK"
+    };
+}
+function afficherCorrespondances() {
+
+    const cible = element("liste-correspondances");
+
+    if (!cible) {
+        return;
+    }
+
+    cible.replaceChildren();
+
+    const ateliers = obtenirAteliersExercice();
+
+    if (ateliers.length === 0) {
+
+        const ligne = document.createElement("tr");
+        const cellule = document.createElement("td");
+
+        cellule.colSpan = 5;
+        cellule.className = "message-vide";
+        cellule.textContent =
+            "Aucun atelier configuré pour cette édition.";
+
+        ligne.appendChild(cellule);
+        cible.appendChild(ligne);
+
+        return;
+    }
+
+    ateliers.forEach(atelier => {
+
+        const controle = controlerCorrespondance(atelier);
+
+        const ligne = document.createElement("tr");
+
+        const valeurs = [
+            atelier.JOURNEE ? "J" + atelier.JOURNEE : "—",
+            texte(atelier.CODE_ATELIER) || "—",
+            texte(atelier.INTITULE_ATELIER) || "—",
+            texte(atelier.COLONNE_SOURCE) || "—",
+            controle.message
+        ];
+
+        valeurs.forEach((valeur, index) => {
+
+            const cellule = document.createElement("td");
+
+            cellule.textContent = valeur;
+
+            if (index === 4) {
+                cellule.classList.add(
+                    "statut-" + controle.statut
+                );
+            }
+
+            ligne.appendChild(cellule);
+        });
+
+        cible.appendChild(ligne);
+    });
 }
 /* ==================================================
    6. DIAGNOSTIC DE CONNEXION
