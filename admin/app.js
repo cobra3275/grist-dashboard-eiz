@@ -224,12 +224,246 @@ async function chargerDonnees() {
     ETAT.colonnes.reponses = resultats[2].colonnes;
     ETAT.colonnes.evaluations = resultats[3].colonnes;
 
+ 
     ETAT.connecte = true;
+
+    alimenterSelecteurExercices();
 
     afficherDiagnosticConnexion();
 
 }
 
+
+
+/* ==================================================
+   5.1. GESTION DES ÉDITIONS
+   ================================================== */
+
+function formaterDate(valeur) {
+
+    if (valeur === null ||
+        valeur === undefined ||
+        valeur === "") {
+
+        return "Non renseignée";
+
+    }
+
+    const date = typeof valeur === "number"
+        ? new Date(valeur * 1000)
+        : new Date(valeur);
+
+    if (Number.isNaN(date.getTime())) {
+        return "Date invalide";
+    }
+
+    return date.toLocaleDateString("fr-FR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        timeZone: "UTC"
+    });
+
+}
+
+
+function alimenterSelecteurExercices() {
+
+    const selecteur = element("selection-exercice");
+
+    if (!selecteur) {
+        return;
+    }
+
+    const exercices = [...ETAT.donnees.exercices];
+
+    exercices.sort((a, b) => {
+
+        const anneeA = Number(a.ANNEE) || 0;
+        const anneeB = Number(b.ANNEE) || 0;
+
+        return anneeB - anneeA
+            || Number(b.DATE_DEBUT || 0)
+             - Number(a.DATE_DEBUT || 0)
+            || Number(b.id) - Number(a.id);
+
+    });
+
+    const ancienneSelection =
+        ETAT.exerciceSelectionne;
+
+    selecteur.replaceChildren();
+
+    if (exercices.length === 0) {
+
+        const option = document.createElement("option");
+
+        option.value = "";
+        option.textContent = "Aucun exercice disponible";
+
+        selecteur.appendChild(option);
+
+        selecteur.disabled = true;
+
+        ETAT.exerciceSelectionne = null;
+
+        afficherInformationsExercice();
+
+        return;
+
+    }
+
+    exercices.forEach(exercice => {
+
+        const option = document.createElement("option");
+
+        option.value = String(exercice.id);
+
+        option.textContent =
+            texte(exercice.INTITULE_EIZ)
+            + (
+                exercice.STATUT === "ANNULÉ"
+                ? " — ANNULÉ"
+                : ""
+            );
+
+        selecteur.appendChild(option);
+
+    });
+
+    const exerciceConserve = exercices.find(
+        exercice =>
+            exercice.id === ancienneSelection
+    );
+
+    const exerciceParDefaut = exercices.find(
+        exercice =>
+            exercice.STATUT !== "ANNULÉ"
+    );
+
+    const exerciceChoisi =
+        exerciceConserve
+        || exerciceParDefaut
+        || exercices[0];
+
+    ETAT.exerciceSelectionne =
+        exerciceChoisi.id;
+
+    selecteur.value =
+        String(exerciceChoisi.id);
+
+    selecteur.disabled = false;
+
+    afficherInformationsExercice();
+
+}
+
+
+function obtenirExerciceSelectionne() {
+
+    return ETAT.donnees.exercices.find(
+        exercice =>
+            exercice.id === ETAT.exerciceSelectionne
+    ) || null;
+
+}
+
+
+function afficherInformationsExercice() {
+
+    const cible = element("informations-exercice");
+
+    if (!cible) {
+        return;
+    }
+
+    cible.replaceChildren();
+
+    const exercice = obtenirExerciceSelectionne();
+
+    if (!exercice) {
+
+        cible.textContent =
+            "Aucun exercice sélectionné.";
+
+        return;
+
+    }
+
+    const informations = [
+
+        [
+            "Lieu",
+            texte(exercice.LIEU) || "Non renseigné"
+        ],
+
+        [
+            "Dates",
+            formaterDate(exercice.DATE_DEBUT)
+            + " au "
+            + formaterDate(exercice.DATE_FIN)
+        ],
+
+        [
+            "Statut",
+            texte(exercice.STATUT)
+        ],
+
+        [
+            "Ateliers configurés",
+            exercice.NB_ATELIERS ?? 0
+        ],
+
+        [
+            "Collecte autorisée",
+            exercice.COLLECTE_AUTORISEE === true
+                ? "OUI"
+                : "NON"
+        ]
+
+    ];
+
+    informations.forEach(([libelle, valeur]) => {
+
+        const ligne = document.createElement("div");
+
+        const titre = document.createElement("strong");
+
+        titre.textContent = libelle + " : ";
+
+        ligne.appendChild(titre);
+
+        ligne.appendChild(
+            document.createTextNode(String(valeur))
+        );
+
+        cible.appendChild(ligne);
+
+    });
+
+}
+
+
+function changerExercice() {
+
+    const selecteur = element("selection-exercice");
+
+    const id = Number(selecteur.value);
+
+    ETAT.exerciceSelectionne =
+        ETAT.donnees.exercices.some(
+            exercice => exercice.id === id
+        )
+        ? id
+        : null;
+
+    ETAT.analyse = null;
+
+    element("btn-synchroniser").disabled = true;
+
+    afficherInformationsExercice();
+
+}
 
 /* ==================================================
    6. DIAGNOSTIC DE CONNEXION
@@ -407,6 +641,7 @@ function connecterGrist() {
    9. INITIALISATION
    ================================================== */
 
+
 function initialiser() {
 
     desactiverCommandes();
@@ -415,9 +650,15 @@ function initialiser() {
         "Initialisation de l'interface..."
     );
 
+    element("selection-exercice").addEventListener(
+        "change",
+        changerExercice
+    );
+
     connecterGrist();
 
 }
+
 
 
 document.addEventListener(
